@@ -1,10 +1,12 @@
 "use client"
 
+import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { motion } from "framer-motion"
 import { AlertCircle, Crown, ArrowRight, CheckCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { useAuth } from "@/contexts/auth-context"
 import { useTenant } from "@/contexts/tenant-context"
 
 // Force dynamic rendering to avoid SSR issues with context
@@ -12,6 +14,7 @@ export const dynamic = 'force-dynamic'
 
 export default function TrialExpiredPage() {
     const router = useRouter()
+    const { isSuperAdmin, isLoading } = useAuth()
 
     // Safe tenant access - may not be in provider during SSR
     let currentTenant = null
@@ -19,6 +22,30 @@ export default function TrialExpiredPage() {
         currentTenant = useTenant().currentTenant
     } catch (e) {
         // Not in provider, will use fallback
+    }
+
+    // Super admin should NEVER see this page - redirect immediately
+    useEffect(() => {
+        if (isLoading) return
+
+        if (isSuperAdmin) {
+            console.log('[TrialExpired] Super admin detected, redirecting to dashboard')
+            router.replace("/super-admin/dashboard")
+        }
+    }, [isSuperAdmin, isLoading, router])
+
+    // Show loading while checking auth
+    if (isLoading) {
+        return (
+            <div className="fixed inset-0 bg-white flex items-center justify-center">
+                <div className="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin" />
+            </div>
+        )
+    }
+
+    // Super admin redirect (safety net)
+    if (isSuperAdmin) {
+        return null
     }
 
     return (
@@ -110,7 +137,6 @@ export default function TrialExpiredPage() {
                         <Button
                             variant="outline"
                             onClick={() => {
-                                // Pode implementar lógica de "falar com vendas" aqui
                                 window.location.href = "mailto:vendas@tratto.app?subject=Extensão de Trial"
                             }}
                             className="font-semibold"

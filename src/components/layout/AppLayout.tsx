@@ -19,17 +19,26 @@ interface AppLayoutProps {
 }
 
 export function AppLayout({ children }: AppLayoutProps) {
-    const { isSuperAdmin, user } = useAuth()
+    const { isSuperAdmin, user, isLoading } = useAuth()
     const { currentTenant } = useTenant()
     const pathname = usePathname()
     const router = useRouter()
 
     const isEmployee = user?.role === 'employee'
 
-    // Check if trial has expired
+    // Check if trial has expired - BUT NEVER block super_admin
     useEffect(() => {
-        // Skip check for super admins and on trial-expired/pricing pages
-        if (isSuperAdmin || pathname === "/trial-expired" || pathname === "/pricing") {
+        // NEVER redirect while loading auth state - this prevents race condition
+        if (isLoading) return
+
+        // SUPER ADMIN NEVER gets blocked by trial - this is the key check
+        if (isSuperAdmin) {
+            console.log('[AppLayout] Super admin detected, skipping trial check')
+            return
+        }
+
+        // Skip on trial-expired/pricing pages to avoid redirect loop
+        if (pathname === "/trial-expired" || pathname === "/pricing" || pathname === "/planos") {
             return
         }
 
@@ -39,11 +48,11 @@ export function AppLayout({ children }: AppLayoutProps) {
             const now = new Date()
 
             if (now > trialEnd) {
-                // Trial expired, redirect to trial-expired page
+                console.log('[AppLayout] Trial expired, redirecting to trial-expired')
                 router.push("/trial-expired")
             }
         }
-    }, [currentTenant, isSuperAdmin, pathname, router])
+    }, [currentTenant, isSuperAdmin, isLoading, pathname, router])
 
     // Desktop: Choose sidebar based on user role
     let SidebarComponent
@@ -117,4 +126,3 @@ function ProfessionalShell({ children }: { children: ReactNode }) {
         </div>
     )
 }
-
