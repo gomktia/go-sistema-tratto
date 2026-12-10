@@ -26,6 +26,12 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tabelas do Supabase existem
+        run: npm run check:tables
+
       - name: Build
         run: npm run build
         env:

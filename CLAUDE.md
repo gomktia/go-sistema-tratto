@@ -12,8 +12,17 @@ Ao concluir uma, marque-a no arquivo com ✅ e a data.
 ## Comandos
 
 - `npm run dev`: servidor local em http://localhost:3000
-- `npx tsc --noEmit`: checagem de tipos (rodar depois de cada mudança)
+- `npm run check`: lint + tipos + nomes de tabela. **Rodar antes de todo commit; só commitar com tudo passando.**
 - `npm run build`: build de produção
+
+## Antes de commitar (obrigatório)
+
+1. `npm run check` sem nenhum erro. É a mesma checagem do CI; se falhar aqui, o PR vai falhar no GitHub.
+2. Nunca declarar componente dentro de outro componente (regra `react-hooks/static-components`).
+   Declare no topo do arquivo e passe o que precisar por props.
+3. Toda chamada `supabase.from("tabela")` precisa usar uma tabela que existe em `supabase/`.
+   Antes de escrever o nome, confira na migration. Tabela nova = migration nova em `supabase/migrations/`.
+4. Não usar `git push --no-verify` nem `eslint-disable` para fazer a checagem passar; corrigir a causa.
 
 ## Regras
 

@@ -49,6 +49,6 @@ https://claude.ai/artifact/H6RXgjsASL7xhcG2qqnKtB
 
 ## Como trabalhar nas pendências
 
-- Uma pendência por vez. Mostrar o que mudou e rodar `npx tsc --noEmit` antes da próxima.
+- Uma pendência por vez. Mostrar o que mudou e rodar `npm run check` antes da próxima.
 - Ao terminar uma, marcar aqui com ✅ e a data.
 - Não mexer em telas fora desta lista sem pedir.
