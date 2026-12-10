@@ -106,7 +106,7 @@ export default function AgendaPage() {
             if (!supabase) return
 
             supabase
-                .from("daily_closures")
+                .from("daily_closings")
                 .select("closing_date")
                 .eq("tenant_id", currentTenant.id)
                 .eq("status", "closed")
