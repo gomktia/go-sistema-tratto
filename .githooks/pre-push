@@ -1,0 +1,9 @@
+#!/bin/sh
+# Roda as mesmas checagens do CI antes de enviar para o GitHub.
+# Para pular numa emergência: git push --no-verify
+echo "▶ Checando lint, tipos e nomes de tabela antes do push..."
+npm run check --silent || {
+  echo ""
+  echo "✖ Push cancelado: corrija os erros acima e tente de novo."
+  exit 1
+}
