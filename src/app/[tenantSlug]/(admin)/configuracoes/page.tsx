@@ -30,6 +30,41 @@ interface SettingItem {
     description?: string
 }
 
+function SettingsList({ items, title }: { items: SettingItem[], title: string }) {
+    return (
+        <Card className="rounded-xl border border-[#E2E8F0] shadow-sm bg-white overflow-hidden">
+            <div className="px-6 py-4 bg-[#F8F9FF] border-b border-[#E2E8F0]">
+                <h3 className="text-lg font-bold text-[#0F172A]">{title}</h3>
+            </div>
+            <div className="divide-y divide-[#E2E8F0]">
+                {items.map((item) => {
+                    const Icon = item.icon
+                    return (
+                        <Link
+                            key={item.label}
+                            href={item.href}
+                            className="flex items-center gap-4 px-6 py-4 hover:bg-[#F8F9FF] transition-colors group"
+                        >
+                            <div className="w-10 h-10 rounded-lg bg-[#F97316]/10 flex items-center justify-center flex-shrink-0">
+                                <Icon className="w-5 h-5 text-[#F97316]" />
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#F97316] transition-colors">
+                                    {item.label}
+                                </p>
+                                {item.description && (
+                                    <p className="text-xs text-[#64748b] mt-0.5">{item.description}</p>
+                                )}
+                            </div>
+                            <ChevronRight className="w-5 h-5 text-[#94a3b8] group-hover:text-[#F97316] transition-colors" />
+                        </Link>
+                    )
+                })}
+            </div>
+        </Card>
+    )
+}
+
 export default function ConfiguracoesPage() {
     const { currentTenant } = useTenant()
     const params = useParams()
@@ -118,39 +153,6 @@ export default function ConfiguracoesPage() {
             description: "Emissão de cupom fiscal"
         },
     ]
-
-    const SettingsList = ({ items, title }: { items: SettingItem[], title: string }) => (
-        <Card className="rounded-xl border border-[#E2E8F0] shadow-sm bg-white overflow-hidden">
-            <div className="px-6 py-4 bg-[#F8F9FF] border-b border-[#E2E8F0]">
-                <h3 className="text-lg font-bold text-[#0F172A]">{title}</h3>
-            </div>
-            <div className="divide-y divide-[#E2E8F0]">
-                {items.map((item) => {
-                    const Icon = item.icon
-                    return (
-                        <Link
-                            key={item.label}
-                            href={item.href}
-                            className="flex items-center gap-4 px-6 py-4 hover:bg-[#F8F9FF] transition-colors group"
-                        >
-                            <div className="w-10 h-10 rounded-lg bg-[#F97316]/10 flex items-center justify-center flex-shrink-0">
-                                <Icon className="w-5 h-5 text-[#F97316]" />
-                            </div>
-                            <div className="flex-1 min-w-0">
-                                <p className="text-sm font-semibold text-[#0F172A] group-hover:text-[#F97316] transition-colors">
-                                    {item.label}
-                                </p>
-                                {item.description && (
-                                    <p className="text-xs text-[#64748b] mt-0.5">{item.description}</p>
-                                )}
-                            </div>
-                            <ChevronRight className="w-5 h-5 text-[#94a3b8] group-hover:text-[#F97316] transition-colors" />
-                        </Link>
-                    )
-                })}
-            </div>
-        </Card>
-    )
 
     return (
         <div className="max-w-6xl mx-auto space-y-8 pb-20">
